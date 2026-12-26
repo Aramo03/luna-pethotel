@@ -4,9 +4,36 @@ set -euo pipefail
 APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$APP_DIR"
 
+if [ "$(id -u)" -eq 0 ]; then
+  if ! command -v docker >/dev/null 2>&1; then
+    bash "$APP_DIR/scripts/bootstrap-server.sh"
+  elif command -v ufw >/dev/null 2>&1; then
+    ufw allow OpenSSH >/dev/null 2>&1 || true
+    ufw allow 80/tcp >/dev/null 2>&1 || true
+    ufw allow 443/tcp >/dev/null 2>&1 || true
+  fi
+fi
+
 if [ ! -f .env ]; then
-  echo "Missing $APP_DIR/.env. Create it on the server before deploy."
-  exit 1
+  if ! command -v openssl >/dev/null 2>&1; then
+    echo "openssl is required to create the first .env file."
+    exit 1
+  fi
+  SECRET="$(openssl rand -hex 32)"
+  ADMIN_PASS="$(openssl rand -hex 12)"
+  cat > .env <<EOF
+DJANGO_DEBUG=0
+DJANGO_SECRET_KEY=${SECRET}
+DJANGO_ALLOWED_HOSTS=lunalove.pet,www.lunalove.pet,161.97.151.121,localhost,127.0.0.1
+DJANGO_CSRF_TRUSTED_ORIGINS=https://lunalove.pet,https://www.lunalove.pet,http://lunalove.pet,http://www.lunalove.pet,http://161.97.151.121
+DJANGO_CORS_ALLOWED_ORIGINS=https://lunalove.pet,https://www.lunalove.pet,http://lunalove.pet,http://www.lunalove.pet,http://161.97.151.121
+LUNA_SITE_URL=http://lunalove.pet
+DJANGO_SECURE_COOKIES=0
+DJANGO_SUPERUSER_USERNAME=admin
+DJANGO_SUPERUSER_EMAIL=admin@lunalove.pet
+DJANGO_SUPERUSER_PASSWORD=${ADMIN_PASS}
+EOF
+  echo "Created $APP_DIR/.env with a generated admin password."
 fi
 
 chmod 600 .env
