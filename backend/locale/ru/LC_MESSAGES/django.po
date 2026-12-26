@@ -1,0 +1,430 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%(count)s currently staying"
+msgstr "%(count)s сейчас проживают"
+
+msgid "%(count)s this week"
+msgstr "%(count)s за неделю"
+
+msgid "%(nights)s night"
+msgstr "%(nights)s ночь"
+
+msgid "%(nights)s nights"
+msgstr "%(nights)s ночей"
+
+msgid "%(reviews)s reviews · %(faqs)s FAQs"
+msgstr "%(reviews)s отзывов · %(faqs)s вопросов"
+
+msgid "Access"
+msgstr "Доступ"
+
+msgid "Action"
+msgstr "Действие"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Add {{ name }}"
+msgstr "Добавить {{ name }}"
+
+msgid "Answer"
+msgstr "Ответ"
+
+msgid "Apply Filters"
+msgstr "Применить фильтры"
+
+msgid "Armenian"
+msgstr "Армянский"
+
+msgid "Available shortcuts"
+msgstr "Доступные сочетания"
+
+msgid "Booking"
+msgstr "Бронирование"
+
+msgid "Booking page"
+msgstr "Страница бронирования"
+
+msgid "Bookings"
+msgstr "Бронирования"
+
+msgid "Bookings, rooms, reviews and guest messages for %(day)s."
+msgstr "Бронирования, номера, отзывы и сообщения гостей за %(day)s."
+
+msgid "By {{ filter_title }}"
+msgstr "По {{ filter_title }}"
+
+msgid "Calendar"
+msgstr "Календарь"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Care desk"
+msgstr "Стойка заботы"
+
+msgid "Change"
+msgstr "Изменить"
+
+msgid "Change password"
+msgstr "Сменить пароль"
+
+msgid "Changelist shortcuts"
+msgstr "Сочетания списка"
+
+msgid "Check-in"
+msgstr "Заезд"
+
+msgid "Check-out"
+msgstr "Выезд"
+
+msgid "Clear"
+msgstr "Очистить"
+
+msgid "Clear all filters"
+msgstr "Сбросить фильтры"
+
+msgid "Comfortable Boarding"
+msgstr "Комфортное проживание"
+
+msgid "Command tool shortcuts"
+msgstr "Сочетания командной строки"
+
+msgid "Content"
+msgstr "Контент"
+
+msgid "Create new record"
+msgstr "Создать запись"
+
+msgid "Created at"
+msgstr "Создано"
+
+msgid "Daily Walks"
+msgstr "Ежедневные прогулки"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "Dashboard"
+msgstr "Панель"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Detail intro"
+msgstr "Подробное описание"
+
+msgid "Edit"
+msgstr "Редактировать"
+
+msgid "Email"
+msgstr "Эл. почта"
+
+msgid "English"
+msgstr "Английский"
+
+msgid "Estimated total AMD"
+msgstr "Итого AMD"
+
+msgid "Extra service"
+msgstr "Дополнительная услуга"
+
+msgid "Extra services"
+msgstr "Дополнительные услуги"
+
+msgid "Extras"
+msgstr "Дополнительно"
+
+msgid "Eyebrow"
+msgstr "Подзаголовок"
+
+msgid "FAQ"
+msgstr "Вопрос"
+
+msgid "FAQs"
+msgstr "Вопросы"
+
+msgid "False"
+msgstr "Нет"
+
+msgid "Featured"
+msgstr "Избранный"
+
+msgid "Features"
+msgstr "Особенности"
+
+msgid "Filters"
+msgstr "Фильтры"
+
+msgid "Forgotten your password or username?"
+msgstr "Забыли пароль или имя пользователя?"
+
+msgid "General"
+msgstr "Основное"
+
+msgid "Global shortcuts"
+msgstr "Общие сочетания"
+
+msgid "Go back"
+msgstr "Назад"
+
+msgid "Grooming & Spa"
+msgstr "Груминг и спа"
+
+msgid "Groups"
+msgstr "Группы"
+
+msgid "Guest"
+msgstr "Гость"
+
+msgid "Guest messages"
+msgstr "Сообщения гостей"
+
+msgid "Healthy Meals"
+msgstr "Здоровое питание"
+
+msgid "History"
+msgstr "История"
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Hotel"
+msgstr "Отель"
+
+msgid "Inbox"
+msgstr "Входящие"
+
+msgid "Inbox is empty."
+msgstr "Входящие пусты."
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "Message"
+msgstr "Сообщение"
+
+msgid "Messages"
+msgstr "Сообщения"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Navigate"
+msgstr "Навигация"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "Nights"
+msgstr "Ночи"
+
+msgid "No bookings yet."
+msgstr "Бронирований пока нет."
+
+msgid "No results found"
+msgstr "Ничего не найдено"
+
+msgid "No upcoming stays."
+msgstr "Ближайших заездов нет."
+
+msgid "No, take me back"
+msgstr "Нет, вернуться"
+
+msgid "Notes"
+msgstr "Заметки"
+
+msgid "Open command tool"
+msgstr "Открыть командную строку"
+
+msgid "Open selection"
+msgstr "Открыть выбранное"
+
+msgid "Open selection in new tab"
+msgstr "Открыть выбранное в новой вкладке"
+
+msgid "Open shortcuts list"
+msgstr "Открыть список сочетаний"
+
+msgid "Open website"
+msgstr "Открыть сайт"
+
+msgid "Overview"
+msgstr "Обзор"
+
+msgid "Owner"
+msgstr "Владелец"
+
+msgid "Owner name"
+msgstr "Имя владельца"
+
+msgid "Pet label"
+msgstr "Питомец"
+
+msgid "Pet name"
+msgstr "Кличка"
+
+msgid "Pet type"
+msgstr "Тип питомца"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Photo"
+msgstr "Фото"
+
+msgid "Play & Social Time"
+msgstr "Игры и общение"
+
+msgid "Popular"
+msgstr "Популярный"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Price AMD"
+msgstr "Цена AMD"
+
+msgid "Price USD"
+msgstr "Цена USD"
+
+msgid "Question"
+msgstr "Вопрос"
+
+msgid "Quote"
+msgstr "Цитата"
+
+msgid "Recent actions"
+msgstr "Недавние действия"
+
+msgid "Recent bookings"
+msgstr "Недавние бронирования"
+
+msgid "Record"
+msgstr "Запись"
+
+msgid "Reset filters"
+msgstr "Сбросить фильтры"
+
+msgid "Return to site"
+msgstr "Вернуться на сайт"
+
+msgid "Review"
+msgstr "Отзыв"
+
+msgid "Reviews"
+msgstr "Отзывы"
+
+msgid "Room"
+msgstr "Номер"
+
+msgid "Rooms"
+msgstr "Номера"
+
+msgid "Run the selected action"
+msgstr "Выполнить выбранное действие"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Save and add another"
+msgstr "Сохранить и добавить ещё"
+
+msgid "Save and continue editing"
+msgstr "Сохранить и продолжить"
+
+msgid "Save as new"
+msgstr "Сохранить как новый"
+
+msgid "Search apps and models..."
+msgstr "Поиск приложений и моделей..."
+
+msgid "Select"
+msgstr "Выбрать"
+
+msgid "Sender"
+msgstr "Отправитель"
+
+msgid "Service"
+msgstr "Услуга"
+
+msgid "Show all"
+msgstr "Показать все"
+
+msgid "Slug"
+msgstr "Слаг"
+
+msgid "Sort order"
+msgstr "Порядок"
+
+msgid "Stay"
+msgstr "Проживание"
+
+msgid "Stay details"
+msgstr "Детали проживания"
+
+msgid "Submit"
+msgstr "Отправить"
+
+msgid "Summary"
+msgstr "Кратко"
+
+msgid "System"
+msgstr "Системная"
+
+msgid "Toggle dark/light mode"
+msgstr "Переключить тему"
+
+msgid "Toggle filter"
+msgstr "Показать фильтр"
+
+msgid "Toggle sidebar"
+msgstr "Показать или скрыть боковую панель"
+
+msgid "True"
+msgstr "Да"
+
+msgid "Type to search"
+msgstr "Введите для поиска"
+
+msgid "Upcoming stays"
+msgstr "Ближайшие заезды"
+
+msgid "Users"
+msgstr "Пользователи"
+
+msgid "Veterinary Support"
+msgstr "Ветеринарная поддержка"
+
+msgid "View"
+msgstr "Просмотр"
+
+msgid "View all"
+msgstr "Смотреть все"
+
+msgid "View site"
+msgstr "Открыть сайт"
+
+msgid "Welcome back"
+msgstr "С возвращением"
+
+msgid "Yes, I’m sure"
+msgstr "Да, я уверен"
+
+msgid "in"
+msgstr "с"

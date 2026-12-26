@@ -1,0 +1,20 @@
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+<nav class="luna-lang" aria-label="{% trans 'Language' %}">
+    <form action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" name="language" value="en" class="{% if LANGUAGE_CODE == 'en' %}is-active{% endif %}" title="{% trans 'English' %}">
+            <img src="{% static 'img/flags/gb.svg' %}" width="18" height="12" alt="">
+            EN
+        </button>
+        <button type="submit" name="language" value="ru" class="{% if LANGUAGE_CODE == 'ru' %}is-active{% endif %}" title="{% trans 'Russian' %}">
+            <img src="{% static 'img/flags/ru.svg' %}" width="18" height="12" alt="">
+            RU
+        </button>
+        <button type="submit" name="language" value="hy" class="{% if LANGUAGE_CODE == 'hy' %}is-active{% endif %}" title="{% trans 'Armenian' %}">
+            <img src="{% static 'img/flags/am.svg' %}" width="18" height="12" alt="">
+            HY
+        </button>
+    </form>
+</nav>

@@ -1,0 +1,430 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%(count)s currently staying"
+msgstr "%(count)s այժմ այստեղ են"
+
+msgid "%(count)s this week"
+msgstr "%(count)s այս շաբաթ"
+
+msgid "%(nights)s night"
+msgstr "%(nights)s գիշեր"
+
+msgid "%(nights)s nights"
+msgstr "%(nights)s գիշեր"
+
+msgid "%(reviews)s reviews · %(faqs)s FAQs"
+msgstr "%(reviews)s կարծիք · %(faqs)s ՀՏՀ"
+
+msgid "Access"
+msgstr "Մուտք"
+
+msgid "Action"
+msgstr "Գործողություն"
+
+msgid "Add"
+msgstr "Ավելացնել"
+
+msgid "Add {{ name }}"
+msgstr "Ավելացնել {{ name }}"
+
+msgid "Answer"
+msgstr "Պատասխան"
+
+msgid "Apply Filters"
+msgstr "Կիրառել զտիչները"
+
+msgid "Armenian"
+msgstr "Հայերեն"
+
+msgid "Available shortcuts"
+msgstr "Հասանելի դյուրանցումներ"
+
+msgid "Booking"
+msgstr "Ամրագրում"
+
+msgid "Booking page"
+msgstr "Ամրագրման էջ"
+
+msgid "Bookings"
+msgstr "Ամրագրումներ"
+
+msgid "Bookings, rooms, reviews and guest messages for %(day)s."
+msgstr "Ամրագրումներ, սենյակներ, կարծիքներ և հյուրերի հաղորդագրություններ՝ %(day)s."
+
+msgid "By {{ filter_title }}"
+msgstr "Ըստ {{ filter_title }}"
+
+msgid "Calendar"
+msgstr "Օրացույց"
+
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+msgid "Care desk"
+msgstr "Խնամքի սեղան"
+
+msgid "Change"
+msgstr "Փոխել"
+
+msgid "Change password"
+msgstr "Փոխել գաղտնաբառը"
+
+msgid "Changelist shortcuts"
+msgstr "Ցանկի դյուրանցումներ"
+
+msgid "Check-in"
+msgstr "Մուտք"
+
+msgid "Check-out"
+msgstr "Ելք"
+
+msgid "Clear"
+msgstr "Մաքրել"
+
+msgid "Clear all filters"
+msgstr "Մաքրել բոլոր զտիչները"
+
+msgid "Comfortable Boarding"
+msgstr "Հարմարավետ կացություն"
+
+msgid "Command tool shortcuts"
+msgstr "Հրամանների դյուրանցումներ"
+
+msgid "Content"
+msgstr "Բովանդակություն"
+
+msgid "Create new record"
+msgstr "Ստեղծել նոր գրառում"
+
+msgid "Created at"
+msgstr "Ստեղծվել է"
+
+msgid "Daily Walks"
+msgstr "Ամենօրյա զբոսանքներ"
+
+msgid "Dark"
+msgstr "Մուգ"
+
+msgid "Dashboard"
+msgstr "Վահանակ"
+
+msgid "Delete"
+msgstr "Ջնջել"
+
+msgid "Detail intro"
+msgstr "Մանրամասն նկարագրություն"
+
+msgid "Edit"
+msgstr "Խմբագրել"
+
+msgid "Email"
+msgstr "Էլ. փոստ"
+
+msgid "English"
+msgstr "Անգլերեն"
+
+msgid "Estimated total AMD"
+msgstr "Ընդհանուր AMD"
+
+msgid "Extra service"
+msgstr "Լրացուցիչ ծառայություն"
+
+msgid "Extra services"
+msgstr "Լրացուցիչ ծառայություններ"
+
+msgid "Extras"
+msgstr "Լրացուցիչ"
+
+msgid "Eyebrow"
+msgstr "Ենթավերնագիր"
+
+msgid "FAQ"
+msgstr "ՀՏՀ"
+
+msgid "FAQs"
+msgstr "ՀՏՀ"
+
+msgid "False"
+msgstr "Ոչ"
+
+msgid "Featured"
+msgstr "Ընտրված"
+
+msgid "Features"
+msgstr "Առանձնահատկություններ"
+
+msgid "Filters"
+msgstr "Զտիչներ"
+
+msgid "Forgotten your password or username?"
+msgstr "Մոռացե՞լ եք գաղտնաբառը կամ օգտանունը"
+
+msgid "General"
+msgstr "Ընդհանուր"
+
+msgid "Global shortcuts"
+msgstr "Ընդհանուր դյուրանցումներ"
+
+msgid "Go back"
+msgstr "Վերադառնալ"
+
+msgid "Grooming & Spa"
+msgstr "Խնամք և սպա"
+
+msgid "Groups"
+msgstr "Խմբեր"
+
+msgid "Guest"
+msgstr "Հյուր"
+
+msgid "Guest messages"
+msgstr "Հյուրերի հաղորդագրություններ"
+
+msgid "Healthy Meals"
+msgstr "Առողջ սնունդ"
+
+msgid "History"
+msgstr "Պատմություն"
+
+msgid "Home"
+msgstr "Գլխավոր"
+
+msgid "Hotel"
+msgstr "Հյուրանոց"
+
+msgid "Inbox"
+msgstr "Մուտքային"
+
+msgid "Inbox is empty."
+msgstr "Մուտքայինը դատարկ է։"
+
+msgid "Language"
+msgstr "Լեզու"
+
+msgid "Light"
+msgstr "Բաց"
+
+msgid "Log in"
+msgstr "Մուտք"
+
+msgid "Log out"
+msgstr "Դուրս գալ"
+
+msgid "Message"
+msgstr "Հաղորդագրություն"
+
+msgid "Messages"
+msgstr "Հաղորդագրություններ"
+
+msgid "Name"
+msgstr "Անուն"
+
+msgid "Navigate"
+msgstr "Նավարկել"
+
+msgid "Next"
+msgstr "Հաջորդ"
+
+msgid "Nights"
+msgstr "Գիշերներ"
+
+msgid "No bookings yet."
+msgstr "Դեռ ամրագրումներ չկան։"
+
+msgid "No results found"
+msgstr "Արդյունքներ չկան"
+
+msgid "No upcoming stays."
+msgstr "Առաջիկա կացություններ չկան։"
+
+msgid "No, take me back"
+msgstr "Ոչ, վերադարձնել"
+
+msgid "Notes"
+msgstr "Նշումներ"
+
+msgid "Open command tool"
+msgstr "Բացել հրամանների գործիքը"
+
+msgid "Open selection"
+msgstr "Բացել ընտրվածը"
+
+msgid "Open selection in new tab"
+msgstr "Բացել ընտրվածը նոր ներդիրում"
+
+msgid "Open shortcuts list"
+msgstr "Բացել դյուրանցումների ցանկը"
+
+msgid "Open website"
+msgstr "Բացել կայքը"
+
+msgid "Overview"
+msgstr "Ակնարկ"
+
+msgid "Owner"
+msgstr "Տեր"
+
+msgid "Owner name"
+msgstr "Տիրոջ անուն"
+
+msgid "Pet label"
+msgstr "Կենդանի"
+
+msgid "Pet name"
+msgstr "Կենդանու անուն"
+
+msgid "Pet type"
+msgstr "Կենդանու տեսակ"
+
+msgid "Phone"
+msgstr "Հեռախոս"
+
+msgid "Photo"
+msgstr "Լուսանկար"
+
+msgid "Play & Social Time"
+msgstr "Խաղ և շփում"
+
+msgid "Popular"
+msgstr "Հանրաճանաչ"
+
+msgid "Previous"
+msgstr "Նախորդ"
+
+msgid "Price AMD"
+msgstr "Գին AMD"
+
+msgid "Price USD"
+msgstr "Գին USD"
+
+msgid "Question"
+msgstr "Հարց"
+
+msgid "Quote"
+msgstr "Մեջբերում"
+
+msgid "Recent actions"
+msgstr "Վերջին գործողություններ"
+
+msgid "Recent bookings"
+msgstr "Վերջին ամրագրումներ"
+
+msgid "Record"
+msgstr "Գրառում"
+
+msgid "Reset filters"
+msgstr "Վերակայել զտիչները"
+
+msgid "Return to site"
+msgstr "Վերադառնալ կայք"
+
+msgid "Review"
+msgstr "Կարծիք"
+
+msgid "Reviews"
+msgstr "Կարծիքներ"
+
+msgid "Room"
+msgstr "Սենյակ"
+
+msgid "Rooms"
+msgstr "Սենյակներ"
+
+msgid "Run the selected action"
+msgstr "Կատարել ընտրված գործողությունը"
+
+msgid "Russian"
+msgstr "Ռուսերեն"
+
+msgid "Save"
+msgstr "Պահել"
+
+msgid "Save and add another"
+msgstr "Պահել և ավելացնել ևս մեկը"
+
+msgid "Save and continue editing"
+msgstr "Պահել և շարունակել"
+
+msgid "Save as new"
+msgstr "Պահել որպես նոր"
+
+msgid "Search apps and models..."
+msgstr "Որոնել հավելվածներ և մոդելներ..."
+
+msgid "Select"
+msgstr "Ընտրել"
+
+msgid "Sender"
+msgstr "Ուղարկող"
+
+msgid "Service"
+msgstr "Ծառայություն"
+
+msgid "Show all"
+msgstr "Ցույց տալ բոլորը"
+
+msgid "Slug"
+msgstr "Սլագ"
+
+msgid "Sort order"
+msgstr "Դասավորություն"
+
+msgid "Stay"
+msgstr "Կացություն"
+
+msgid "Stay details"
+msgstr "Կացության մանրամասներ"
+
+msgid "Submit"
+msgstr "Ուղարկել"
+
+msgid "Summary"
+msgstr "Համառոտ"
+
+msgid "System"
+msgstr "Համակարգային"
+
+msgid "Toggle dark/light mode"
+msgstr "Փոխել թեման"
+
+msgid "Toggle filter"
+msgstr "Ցույց տալ զտիչը"
+
+msgid "Toggle sidebar"
+msgstr "Ցույց տալ կամ թաքցնել կողագոտին"
+
+msgid "True"
+msgstr "Այո"
+
+msgid "Type to search"
+msgstr "Գրեք որոնման համար"
+
+msgid "Upcoming stays"
+msgstr "Առաջիկա կացություններ"
+
+msgid "Users"
+msgstr "Օգտատերեր"
+
+msgid "Veterinary Support"
+msgstr "Անասնաբուժական աջակցություն"
+
+msgid "View"
+msgstr "Դիտել"
+
+msgid "View all"
+msgstr "Տեսնել բոլորը"
+
+msgid "View site"
+msgstr "Բացել կայքը"
+
+msgid "Welcome back"
+msgstr "Բարի վերադարձ"
+
+msgid "Yes, I’m sure"
+msgstr "Այո, վստահ եմ"
+
+msgid "in"
+msgstr "սկսած"

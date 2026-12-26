@@ -1,0 +1,114 @@
+{% extends "admin/base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+    {% if subtitle %}{{ subtitle }} | {% endif %}
+    {{ title }} | {{ site_title|default:_("Django site admin") }}
+{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+    <div class="luna-dash">
+        <section class="luna-hero">
+            <div>
+                <p class="luna-kicker">Luna Pet Hotel</p>
+                <h1>{% trans "Welcome back" %}{% if user.first_name %}, {{ user.first_name }}{% endif %}</h1>
+                <p>
+                    {% blocktrans trimmed with day=luna_today|date:"d M Y" %}
+                        Bookings, rooms, reviews and guest messages for {{ day }}.
+                    {% endblocktrans %}
+                </p>
+            </div>
+            <a class="luna-hero-link" href="http://localhost:5173/" target="_blank" rel="noreferrer">{% trans "Open website" %}</a>
+        </section>
+
+        <section class="luna-stats">
+            {% for item in luna_stats %}
+                <article class="luna-stat">
+                    <span class="material-symbols-outlined">{{ item.icon }}</span>
+                    <strong>{{ item.value }}</strong>
+                    <em>{{ item.label }}</em>
+                    <small>{{ item.hint }}</small>
+                </article>
+            {% endfor %}
+        </section>
+
+        <section class="luna-grid">
+            <article class="luna-panel">
+                <header>
+                    <h2>{% trans "Recent bookings" %}</h2>
+                    <a href="{% url 'admin:hotel_booking_changelist' %}">{% trans "View all" %}</a>
+                </header>
+                {% if luna_recent_bookings %}
+                    <ul>
+                        {% for booking in luna_recent_bookings %}
+                            <li>
+                                <a href="{% url 'admin:hotel_booking_change' booking.pk %}">
+                                    <strong>{{ booking.owner_name }}</strong>
+                                    <span>{{ booking.pet_name }} · {{ booking.check_in|date:"d M" }} – {{ booking.check_out|date:"d M" }}</span>
+                                </a>
+                                <b>{{ booking.estimated_total_amd }} AMD</b>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="luna-empty">{% trans "No bookings yet." %}</p>
+                {% endif %}
+            </article>
+
+            <article class="luna-panel">
+                <header>
+                    <h2>{% trans "Upcoming stays" %}</h2>
+                    <a href="{% url 'admin:hotel_booking_changelist' %}">{% trans "Calendar" %}</a>
+                </header>
+                {% if luna_upcoming_bookings %}
+                    <ul>
+                        {% for booking in luna_upcoming_bookings %}
+                            <li>
+                                <a href="{% url 'admin:hotel_booking_change' booking.pk %}">
+                                    <strong>{{ booking.pet_name }}</strong>
+                                    <span>{{ booking.owner_name }} · {% trans "in" %} {{ booking.check_in|date:"d M" }}</span>
+                                </a>
+                                <b>
+                                    {% blocktrans trimmed count nights=booking.nights %}
+                                        {{ nights }} night
+                                    {% plural %}
+                                        {{ nights }} nights
+                                    {% endblocktrans %}
+                                </b>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="luna-empty">{% trans "No upcoming stays." %}</p>
+                {% endif %}
+            </article>
+
+            <article class="luna-panel">
+                <header>
+                    <h2>{% trans "Guest messages" %}</h2>
+                    <a href="{% url 'admin:hotel_contactmessage_changelist' %}">{% trans "Inbox" %}</a>
+                </header>
+                {% if luna_recent_messages %}
+                    <ul>
+                        {% for message in luna_recent_messages %}
+                            <li>
+                                <a href="{% url 'admin:hotel_contactmessage_change' message.pk %}">
+                                    <strong>{{ message.name }}</strong>
+                                    <span>{{ message.email }}</span>
+                                </a>
+                                <b>{{ message.created_at|date:"d M" }}</b>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="luna-empty">{% trans "Inbox is empty." %}</p>
+                {% endif %}
+            </article>
+        </section>
+    </div>
+{% endblock %}
