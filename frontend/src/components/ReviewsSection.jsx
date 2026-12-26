@@ -38,19 +38,41 @@ export default function ReviewsSection({ t }) {
       return undefined;
     }
 
-    const onScroll = () => {
+    let target = 0;
+    let current = 0;
+    let frame = 0;
+    let running = true;
+
+    const readTarget = () => {
       const rect = stage.getBoundingClientRect();
       const total = Math.max(1, stage.offsetHeight - window.innerHeight);
       const scrolled = clamp(-rect.top, 0, total);
-      setProgress(scrolled / total);
+      target = scrolled / total;
       const leave = clamp((window.innerHeight - rect.bottom) / 220, 0, 1);
       stage.style.setProperty("--reviews-leave", String(1 - leave));
     };
 
-    onScroll();
+    const tick = () => {
+      if (!running) return;
+      current += (target - current) * 0.16;
+      if (Math.abs(target - current) < 0.001) current = target;
+      setProgress(current);
+      frame = window.requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      readTarget();
+    };
+
+    readTarget();
+    current = target;
+    setProgress(current);
+    frame = window.requestAnimationFrame(tick);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      running = false;
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };

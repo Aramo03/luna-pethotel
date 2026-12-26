@@ -1,0 +1,45 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DJANGO_DB_PATH: /app/data/db.sqlite3
+    volumes:
+      - luna_data:/app/data
+      - staticfiles:/app/staticfiles
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 25s
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - staticfiles:/var/www/static:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+      - ./deploy/certbot-www:/var/www/certbot
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  luna_data:
+  staticfiles:

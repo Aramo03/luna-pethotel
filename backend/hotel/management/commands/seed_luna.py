@@ -6,7 +6,18 @@ from hotel.models import FAQ, ExtraService, Review, Room
 class Command(BaseCommand):
     help = "Load Luna Pet Hotel starter content"
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--if-empty",
+            action="store_true",
+            help="Skip seeding when rooms already exist.",
+        )
+
     def handle(self, *args, **options):
+        if options["if_empty"] and Room.objects.exists():
+            self.stdout.write("Luna content already present.")
+            return
+
         rooms = [
             {
                 "slug": "cozy-room",

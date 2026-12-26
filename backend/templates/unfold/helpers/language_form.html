@@ -1,0 +1,20 @@
+{% load static %}
+
+<form action="{% if languages_action %}{{ languages_action }}{% else %}{% url 'set_language' %}{% endif %}" method="post" class="flex w-full">
+    {% csrf_token %}
+
+    <input name="next" type="hidden" value="{{ redirect_to }}">
+    <input name="language" type="hidden" value="{{ language.code }}">
+
+    <button type="submit" class="block cursor-pointer flex flex-row grow items-center gap-2 mx-1 px-3 py-2 rounded-default text-start hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200 {% if language.code == LANGUAGE_CODE %}text-primary-600 dark:text-primary-500 dark:hover:text-primary-500! hover:text-primary-600!{% endif %}">
+        {% if language.code == "en" %}
+            <img class="luna-lang-flag" src="{% static 'img/flags/gb.svg' %}" width="18" height="12" alt="">
+        {% elif language.code == "ru" %}
+            <img class="luna-lang-flag" src="{% static 'img/flags/ru.svg' %}" width="18" height="12" alt="">
+        {% elif language.code == "hy" %}
+            <img class="luna-lang-flag" src="{% static 'img/flags/am.svg' %}" width="18" height="12" alt="">
+        {% endif %}
+
+        {{ language.name_local }} <span class="ms-auto uppercase font-semibold text-xs text-subtle">{{ language.code }}</span>
+    </button>
+</form>

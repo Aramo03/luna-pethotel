@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from django.templatetags.static import static
@@ -6,9 +7,25 @@ from django.utils.translation import gettext_lazy as _
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "django-insecure-luna-pet-hotel-dev-key"
-DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+
+def env_bool(name, default=False):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def env_list(name, default):
+    raw = os.environ.get(name)
+    if not raw:
+        return list(default)
+    return [item.strip() for item in raw.split(",") if item.strip()]
+
+
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-luna-pet-hotel-dev-key")
+DEBUG = env_bool("DJANGO_DEBUG", True)
+ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", ["127.0.0.1", "localhost"])
+LUNA_SITE_URL = os.environ.get("LUNA_SITE_URL", "http://localhost:5173").rstrip("/")
 
 INSTALLED_APPS = [
     "unfold",
@@ -25,6 +42,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
@@ -59,7 +77,7 @@ WSGI_APPLICATION = "luna.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": Path(os.environ.get("DJANGO_DB_PATH", BASE_DIR / "db.sqlite3")),
     }
 }
 
@@ -82,21 +100,50 @@ LANGUAGES = [
 LOCALE_PATHS = [BASE_DIR / "locale"]
 
 LOGIN_REDIRECT_URL = "/admin/"
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-CORS_ALLOWED_ORIGINS = [
-    "http://127.0.0.1:5173",
-    "http://localhost:5173",
-]
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
+
+CORS_ALLOWED_ORIGINS = env_list(
+    "DJANGO_CORS_ALLOWED_ORIGINS",
+    [
+        "http://127.0.0.1:5173",
+        "http://localhost:5173",
+    ],
+)
+CSRF_TRUSTED_ORIGINS = env_list(
+    "DJANGO_CSRF_TRUSTED_ORIGINS",
+    [
+        "http://127.0.0.1:5173",
+        "http://localhost:5173",
+        "http://127.0.0.1:8001",
+        "http://localhost:8001",
+    ],
+)
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+USE_X_FORWARDED_HOST = True
+if not DEBUG:
+    SESSION_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", False)
+    CSRF_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", False)
+    SECURE_SSL_REDIRECT = False
 
 UNFOLD = {
     "SITE_TITLE": "Luna Admin",
     "SITE_HEADER": "Luna Pet Hotel",
     "SITE_SUBHEADER": _("Care desk"),
     "SITE_SYMBOL": "pets",
-    "SITE_URL": "http://localhost:5173/",
+    "SITE_URL": f"{LUNA_SITE_URL}/",
     "SITE_ICON": lambda request: static("img/luna-mark.svg"),
     "SITE_LOGO": lambda request: static("img/luna-mark.svg"),
     "SITE_FAVICONS": [
@@ -111,23 +158,19 @@ UNFOLD = {
         {
             "icon": "language",
             "title": _("Open website"),
-            "link": "http://localhost:5173/",
+            "link": f"{LUNA_SITE_URL}/",
         },
         {
             "icon": "calendar_month",
             "title": _("Booking page"),
-            "link": "http://localhost:5173/booking",
+            "link": f"{LUNA_SITE_URL}/booking",
         },
     ],
     "SHOW_HISTORY": True,
     "SHOW_VIEW_ON_SITE": False,
     "SHOW_BACK_BUTTON": True,
     "SHOW_LANGUAGES": True,
-    "LANGUAGE_FLAGS": {
-        "en": "🇬🇧",
-        "ru": "🇷🇺",
-        "hy": "🇦🇲",
-    },
+    "LANGUAGE_FLAGS": {},
     "DASHBOARD_CALLBACK": "hotel.dashboard.dashboard_callback",
     "ENVIRONMENT": "hotel.dashboard.environment_callback",
     "LOGIN": {

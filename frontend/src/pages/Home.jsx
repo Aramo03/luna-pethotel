@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Button from "../components/Button.jsx";
 import LetterPaint from "../components/LetterPaint.jsx";
@@ -15,17 +15,15 @@ const HERO_CARDS = [
   { to: "/services", index: 4 },
 ];
 
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
 export default function Home({ t }) {
   const heroRef = useRef(null);
   const bgRef = useRef(null);
   const videoRef = useRef(null);
-  const [heroProgress, setHeroProgress] = useState(0);
   const { hash } = useLocation();
-  const nameReveal = Math.min(1, Math.max(0, (heroProgress - 0.08) / 0.36));
-  const restReveal = Math.min(1, Math.max(0, (heroProgress - 0.46) / 0.28));
-  const nameRevealed = nameReveal > 0.18;
-  const restOpen = restReveal > 0;
-  const restRevealed = restReveal > 0.18;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -50,24 +48,51 @@ export default function Home({ t }) {
     const hero = heroRef.current;
     const bg = bgRef.current;
     if (!hero || !bg) return undefined;
+
+    const applyProgress = (progress) => {
+      const nameReveal = clamp((progress - 0.08) / 0.36, 0, 1);
+      const restReveal = clamp((progress - 0.46) / 0.28, 0, 1);
+      const rest = hero.querySelector(".home-hero-rest");
+      const name = hero.querySelector(".hero-name");
+      const content = hero.querySelector(".home-hero-content");
+      const restFull = rest ? rest.scrollHeight : 0;
+      const nameHeight = name ? name.getBoundingClientRect().height : 120;
+      const gap = content ? parseFloat(getComputedStyle(content).rowGap || getComputedStyle(content).gap) || 28 : 28;
+      const padEnd = window.innerWidth <= 700 ? 28 : 48;
+      const padStart = Math.max(padEnd, (window.innerHeight - nameHeight) / 2 - gap);
+      bg.style.filter = `blur(${progress * 28}px)`;
+      hero.style.setProperty("--hero-name-reveal", String(nameReveal));
+      hero.style.setProperty("--hero-rest-reveal", String(restReveal));
+      hero.style.setProperty("--hero-rest-height", `${restFull}px`);
+      hero.style.setProperty(
+        "--hero-pad-bottom",
+        `${padEnd + (1 - restReveal) * (padStart - padEnd)}px`,
+      );
+      hero.style.setProperty("--hero-shade", String(0.18 + progress * 0.82));
+      hero.classList.toggle("is-name-revealed", nameReveal > 0.18);
+      hero.classList.toggle("is-rest-open", restReveal > 0);
+      hero.classList.toggle("is-rest-revealed", restReveal > 0.92);
+      document.documentElement.style.setProperty(
+        "--home-header-reveal",
+        String(clamp((progress - 0.34) / 0.16, 0, 1)),
+      );
+    };
+
     if (reduceMotionNow) {
-      setHeroProgress(1);
-      hero.style.setProperty("--hero-name-reveal", "1");
-      hero.style.setProperty("--hero-rest-reveal", "1");
-      hero.style.setProperty("--hero-shade", "1");
+      applyProgress(1);
       return undefined;
     }
 
-    const onScroll = () => {
+    let target = 0;
+    let current = 0;
+    let frame = 0;
+    let running = true;
+
+    const readTarget = () => {
       const rect = hero.getBoundingClientRect();
       const total = Math.max(1, hero.offsetHeight - window.innerHeight);
-      const scrolled = Math.min(total, Math.max(0, -rect.top));
-      const progress = scrolled / total;
-      setHeroProgress(progress);
-      bg.style.filter = `blur(${progress * 32}px)`;
-      hero.style.setProperty("--hero-name-reveal", String(Math.min(1, Math.max(0, (progress - 0.08) / 0.36))));
-      hero.style.setProperty("--hero-rest-reveal", String(Math.min(1, Math.max(0, (progress - 0.46) / 0.28))));
-      hero.style.setProperty("--hero-shade", String(0.18 + progress * 0.82));
+      const scrolled = clamp(-rect.top, 0, total);
+      target = scrolled / total;
 
       if (rect.bottom <= window.innerHeight) {
         bg.style.position = "absolute";
@@ -84,12 +109,30 @@ export default function Home({ t }) {
       }
     };
 
-    onScroll();
+    const tick = () => {
+      if (!running) return;
+      current += (target - current) * 0.14;
+      if (Math.abs(target - current) < 0.001) current = target;
+      applyProgress(current);
+      frame = window.requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      readTarget();
+    };
+
+    readTarget();
+    current = target;
+    applyProgress(current);
+    frame = window.requestAnimationFrame(tick);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      running = false;
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      document.documentElement.style.removeProperty("--home-header-reveal");
     };
   }, []);
 
@@ -108,7 +151,7 @@ export default function Home({ t }) {
 
   return (
     <>
-      <section className={`home-hero ${nameRevealed ? "is-name-revealed" : ""} ${restOpen ? "is-rest-open" : ""} ${restRevealed ? "is-rest-revealed" : ""}`} ref={heroRef}>
+      <section className="home-hero" ref={heroRef}>
         <div className="home-hero-bg" ref={bgRef}>
           <video
             ref={videoRef}
@@ -125,7 +168,7 @@ export default function Home({ t }) {
           <div className="home-hero-shade" />
         </div>
         <div className="home-hero-content">
-          <NameReveal text="Luna" className="hero-name" hoverPaint play={nameRevealed} />
+          <NameReveal text="Luna" className="hero-name" hoverPaint play />
           <div className="home-hero-rest">
             <LetterPaint text={t.heroLead} className="home-hero-lead" />
             <div className="home-hero-cards">

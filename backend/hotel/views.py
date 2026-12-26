@@ -35,6 +35,11 @@ def room_payload(room):
 
 
 @require_GET
+def health(request):
+    return JsonResponse({"ok": True})
+
+
+@require_GET
 def rooms(request):
     return JsonResponse({"rooms": [room_payload(room) for room in Room.objects.all()]})
 

@@ -6,3 +6,10 @@ node_modules/
 dist/
 .DS_Store
 *.log
+.env
+staticfiles/
+deploy/certs/*
+!deploy/certs/.gitkeep
+deploy/certbot-www/*
+!deploy/certbot-www/.gitkeep
+.tmp-*/

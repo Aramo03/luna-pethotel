@@ -41,6 +41,7 @@ export default function Header({ lang, setLang, theme, setTheme, t }) {
   const [scrolled, setScrolled] = useState(false);
   const [overHero, setOverHero] = useState(isHome);
   const [heroClean, setHeroClean] = useState(isHome);
+  const [headerReady, setHeaderReady] = useState(!isHome);
   const [themeSpin, setThemeSpin] = useState(false);
   const lightChrome = theme === "dark" || overHero;
 
@@ -50,18 +51,21 @@ export default function Header({ lang, setLang, theme, setTheme, t }) {
       if (!isHome) {
         setOverHero(false);
         setHeroClean(false);
+        setHeaderReady(true);
         return;
       }
-      const stats = document.querySelector(".stats");
       const hero = document.querySelector(".home-hero");
-      setOverHero(!stats || stats.getBoundingClientRect().top > 88);
+      setOverHero(Boolean(hero) && hero.getBoundingClientRect().bottom > window.innerHeight);
       if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setHeroClean(false);
+        setHeaderReady(true);
         return;
       }
       const total = Math.max(1, hero.offsetHeight - window.innerHeight);
       const scrolledHero = Math.min(total, Math.max(0, -hero.getBoundingClientRect().top));
-      setHeroClean(scrolledHero / total < 0.46);
+      const progress = scrolledHero / total;
+      setHeroClean(progress < 0.34);
+      setHeaderReady(progress >= 0.42);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -80,7 +84,7 @@ export default function Header({ lang, setLang, theme, setTheme, t }) {
 
   return (
     <>
-      <header className={`site-header ${scrolled ? "scrolled" : ""} ${overHero ? "over-hero" : ""} ${heroClean ? "hero-clean" : ""}`}>
+      <header className={`site-header ${scrolled ? "scrolled" : ""} ${overHero ? "over-hero" : ""} ${heroClean ? "hero-clean" : ""} ${headerReady ? "is-interactive" : ""}`}>
         <NavLink to="/" className="brand" aria-label="Luna Pet Hotel">
           <span className="brand-mark">
             <img src="/assets/icons/moon-logo.svg" width="19" height="19" alt="" />
