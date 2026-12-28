@@ -24,7 +24,7 @@ export default function Services({ t }) {
           </h1>
           <p className="lead">{splitLuna(t.servicesLead)}</p>
         </div>
-        <Photo src="/assets/photos/grooming.png" alt={t.groomingAlt} height={320} />
+        <Photo src="/assets/photos/grooming.png" alt={t.groomingAlt} height={320} loading="eager" />
       </section>
       <section className="section">
         <div className="section-head">

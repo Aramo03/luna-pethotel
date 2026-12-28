@@ -13,6 +13,20 @@ export const api = {
   reviews: () => request("/api/reviews/"),
   faqs: () => request("/api/faqs/"),
   extras: () => request("/api/extras/"),
+  categories: () => request("/api/categories/"),
+  products: (params = {}) => {
+    const query = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== "" && value !== undefined && value !== null) query.set(key, value);
+    });
+    return request(`/api/products/${query.size ? `?${query}` : ""}`);
+  },
+  productsPage: (url) => {
+    const page = new URL(url, window.location.origin);
+    if (page.pathname !== "/api/products/") throw new Error("Invalid products page URL");
+    return request(`${page.pathname}${page.search}`);
+  },
+  product: (id) => request(`/api/products/${id}/`),
   book: (payload) =>
     request("/api/bookings/", {
       method: "POST",

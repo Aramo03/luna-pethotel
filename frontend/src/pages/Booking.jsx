@@ -31,11 +31,14 @@ export default function Booking({ t }) {
   const [extras, setExtras] = useState([]);
   const [form, setForm] = useState(empty);
   const [status, setStatus] = useState("");
+  const [extrasState, setExtrasState] = useState("loading");
 
   useEffect(() => {
+    let active = true;
     api.extras().then((data) => {
-      setExtras(data.extras);
-    }).catch(() => {});
+      if (active) { setExtras(data.extras); setExtrasState("ready"); }
+    }).catch(() => { if (active) setExtrasState("error"); });
+    return () => { active = false; };
   }, []);
 
   const pickup = extras.find((item) => item.slug === PICKUP_SLUG);
@@ -50,6 +53,11 @@ export default function Booking({ t }) {
     .filter((item) => form.extras.includes(item.slug))
     .reduce((sum, item) => sum + item.price_amd, 0);
   const total = extrasTotal + pickupFee;
+  const today = new Date();
+  const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const minCheckout = form.check_in
+    ? new Date(new Date(`${form.check_in}T12:00:00`).getTime() + 86400000).toISOString().slice(0, 10)
+    : minDate;
 
   function update(field, value) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -90,8 +98,8 @@ export default function Booking({ t }) {
           <div>
             <p className="tag">{t.stayDetails}</p>
             <div className="form-grid" style={{ marginTop: 16 }}>
-              <label>{t.checkIn}<input type="date" required value={form.check_in} onChange={(e) => update("check_in", e.target.value)} /></label>
-              <label>{t.checkOut}<input type="date" required value={form.check_out} onChange={(e) => update("check_out", e.target.value)} /></label>
+              <label>{t.checkIn}<input type="date" min={minDate} required value={form.check_in} onChange={(e) => update("check_in", e.target.value)} /></label>
+              <label>{t.checkOut}<input type="date" min={minCheckout} required value={form.check_out} onChange={(e) => update("check_out", e.target.value)} /></label>
             </div>
             <label style={{ marginTop: 16 }}>{t.serviceType}
               <select required value={form.service} onChange={(e) => update("service", e.target.value)}>
@@ -105,6 +113,7 @@ export default function Booking({ t }) {
             </label>
             <fieldset className="pickup-choice">
               <legend>{splitLuna(t.pickupQuestion)} *</legend>
+              {extrasState === "error" && <p className="small" role="status">{t.loadFailed}</p>}
               <div className="extras">
                 <label className="extra">
                   <input

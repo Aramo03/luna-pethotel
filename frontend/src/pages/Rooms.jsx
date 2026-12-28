@@ -9,9 +9,14 @@ import { localizeRoom } from "../i18n.js";
 
 export default function Rooms({ t }) {
   const [rooms, setRooms] = useState([]);
+  const [loadState, setLoadState] = useState("loading");
 
   useEffect(() => {
-    api.rooms().then((data) => setRooms(data.rooms)).catch(() => setRooms([]));
+    let active = true;
+    api.rooms()
+      .then((data) => { if (active) { setRooms(data.rooms); setLoadState("ready"); } })
+      .catch(() => { if (active) setLoadState("error"); });
+    return () => { active = false; };
   }, []);
 
   return (
@@ -26,7 +31,7 @@ export default function Rooms({ t }) {
       <section className="section">
         <div className="rooms-head">
           <p className="tag">{t.stayCollection}</p>
-          <p className="tag" style={{ color: "var(--leaf)" }}>{t.roomsCount}</p>
+          {loadState === "ready" && <p className="tag" style={{ color: "var(--leaf)" }}>{rooms.length} {t.roomsCount}</p>}
         </div>
         <div className="room-grid">
           {rooms.map((room) => (
@@ -38,6 +43,8 @@ export default function Rooms({ t }) {
             />
           ))}
         </div>
+        {loadState !== "ready" && <p className="body" role="status" aria-live="polite">{loadState === "loading" ? t.loadingContent : t.loadFailed}</p>}
+        {loadState === "ready" && rooms.length === 0 && <p className="body" role="status">{t.noContent}</p>}
         <p className="small" style={{ marginTop: 20 }}>{splitLuna(t.ratesNote)}</p>
       </section>
       <section className="section sand split">

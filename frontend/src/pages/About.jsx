@@ -37,7 +37,7 @@ export default function About({ t }) {
           <p className="lead">{splitLuna(t.aboutLead)}</p>
           <p className="features">{splitLuna(t.aboutYears)}</p>
         </div>
-        <Photo src="/assets/photos/vip-suite.png" alt={t.aboutPhotoAlt} height={360} />
+        <Photo src="/assets/photos/vip-suite.png" alt={t.aboutPhotoAlt} height={360} loading="eager" />
       </section>
       <section className="section">
         <div className="section-head">

@@ -8,7 +8,8 @@ export default function Footer({ t }) {
         <div className="footer-brand">
           <Link to="/" className="brand">
             <span className="brand-mark">
-              <img src="/assets/icons/moon-footer.svg" width="19" height="19" alt="" />
+              <img src="/assets/icons/moon-footer.svg" width="26" height="26" alt="" />
+              <span className="brand-star-fall" aria-hidden="true"><span /><span /><span /><span /></span>
             </span>
             <span className="brand-text">
               <strong>Luna</strong>
@@ -22,7 +23,7 @@ export default function Footer({ t }) {
             <h4>{t.footerExplore}</h4>
             <Link to="/about">{t.about}</Link>
             <Link to="/services">{t.services}</Link>
-            <Link to="/rooms/luna-vip-suite">{t.vip}</Link>
+            <Link to="/shop">{t.shop}</Link>
           </div>
           <div>
             <h4>{t.footerPlan}</h4>

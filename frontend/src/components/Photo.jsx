@@ -8,14 +8,15 @@ const RETURN = 0.1;
 const STOP = 0.02;
 
 function canTilt() {
-  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function lerp(current, target, amount) {
   return current + (target - current) * amount;
 }
 
-export default function Photo({ src, alt, height }) {
+export default function Photo({ src, alt, height, loading = "lazy" }) {
   const sceneRef = useRef(null);
   const photoRef = useRef(null);
   const shineRef = useRef(null);
@@ -126,7 +127,7 @@ export default function Photo({ src, alt, height }) {
   return (
     <div ref={sceneRef} className="photo-scene" style={{ height }}>
       <div ref={photoRef} className="photo">
-        <img src={src} alt={alt} />
+        <img src={src} alt={alt} loading={loading} decoding="async" fetchPriority={loading === "eager" ? "high" : "auto"} />
         <div className="photo-shine" ref={shineRef} aria-hidden="true" />
       </div>
     </div>

@@ -9,13 +9,20 @@ import { localizeRoom } from "../i18n.js";
 export default function RoomDetails({ t }) {
   const { slug } = useParams();
   const [room, setRoom] = useState(null);
+  const [loadState, setLoadState] = useState("loading");
 
   useEffect(() => {
-    api.room(slug).then(setRoom).catch(() => setRoom(null));
+    let active = true;
+    setRoom(null);
+    setLoadState("loading");
+    api.room(slug)
+      .then((data) => { if (active) { setRoom(data); setLoadState("ready"); } })
+      .catch(() => { if (active) setLoadState("error"); });
+    return () => { active = false; };
   }, [slug]);
 
   if (!room) {
-    return <section className="section"><p>{t.loadingRoom}</p></section>;
+    return <section className="section"><p className="body" role={loadState === "error" ? "alert" : "status"}>{loadState === "loading" ? t.loadingRoom : t.loadFailed}</p></section>;
   }
 
   const localized = localizeRoom(room, t);
@@ -32,7 +39,7 @@ export default function RoomDetails({ t }) {
           <p className="lead">{splitLuna(localized.detail_intro)}</p>
           <Button to="/about">{t.askSuite}</Button>
         </div>
-        <Photo src={localized.photo} alt={localized.name} height={360} />
+        <Photo src={localized.photo} alt={localized.name} height={360} loading="eager" />
       </section>
       <section className="section">
         <div className="section-head">

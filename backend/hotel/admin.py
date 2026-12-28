@@ -8,7 +8,7 @@ from unfold.contrib.filters.admin import RangeDateFilter, RangeDateTimeFilter
 from unfold.decorators import display
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
-from .models import Booking, ContactMessage, ExtraService, FAQ, Review, Room
+from .models import AssistantKnowledge, Booking, Category, ContactMessage, ExtraService, FAQ, Product, ProductImage, Review, Room
 
 SERVICE_LABELS = {
     "comfortable-boarding": _("Comfortable Boarding"),
@@ -80,6 +80,63 @@ class ExtraServiceAdmin(ModelAdmin):
     search_fields = ("name", "slug")
     prepopulated_fields = {"slug": ("name",)}
     warn_unsaved_form = True
+
+
+@admin.register(AssistantKnowledge)
+class AssistantKnowledgeAdmin(ModelAdmin):
+    list_display = ("title", "category", "is_active", "updated_at")
+    list_filter = ("category", "is_active")
+    search_fields = ("title", "content")
+    ordering = ("category", "title")
+    readonly_fields = ("created_at", "updated_at")
+    warn_unsaved_form = True
+    fieldsets = (
+        (_("Knowledge"), {"fields": ("title", "category", "content", "is_active")}),
+        (_("Record"), {"fields": ("created_at", "updated_at"), "classes": ("collapse",)}),
+    )
+
+
+@admin.register(Category)
+class CategoryAdmin(ModelAdmin):
+    list_display = ("name", "slug", "is_active", "product_count")
+    list_filter = ("is_active",)
+    search_fields = ("name", "slug", "description")
+    prepopulated_fields = {"slug": ("name",)}
+    warn_unsaved_form = True
+    fields = ("name", "slug", "description", "image", "is_active")
+
+    @display(description=_("Products"))
+    def product_count(self, obj):
+        return obj.products.count()
+
+
+class ProductImageInline(admin.TabularInline):
+    model = ProductImage
+    extra = 0
+    fields = ("image", "alt_text", "sort_order")
+
+
+@admin.register(Product)
+class ProductAdmin(ModelAdmin):
+    list_display = (
+        "name", "category", "price", "discount_price", "rating", "suitable_for",
+        "stock_quantity", "is_available", "is_featured", "updated_at",
+    )
+    list_filter = ("category", "suitable_for", "is_available", "is_featured")
+    search_fields = ("name", "slug", "description", "short_description", "category__name")
+    prepopulated_fields = {"slug": ("name",)}
+    readonly_fields = ("created_at", "updated_at")
+    ordering = ("-is_featured", "-updated_at")
+    inlines = (ProductImageInline,)
+    warn_unsaved_form = True
+    fieldsets = (
+        (_("Product"), {"fields": ("name", "slug", "category", "suitable_for")} ),
+        (_("Description"), {"fields": ("short_description", "description")} ),
+        (_("Images"), {"fields": ("image",)}),
+        (_("Pricing and inventory"), {"fields": ("price", "discount_price", "rating", "stock_quantity")} ),
+        (_("Store visibility"), {"fields": ("is_available", "is_featured")} ),
+        (_("Record"), {"fields": ("created_at", "updated_at"), "classes": ("collapse",)}),
+    )
 
 
 @admin.register(Booking)

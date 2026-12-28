@@ -11,9 +11,14 @@ export default function ReviewsSection({ t }) {
   const stageRef = useRef(null);
   const [reviews, setReviews] = useState([]);
   const [progress, setProgress] = useState(0);
+  const [loadState, setLoadState] = useState("loading");
 
   useEffect(() => {
-    api.reviews().then((data) => setReviews(data.reviews)).catch(() => setReviews([]));
+    let active = true;
+    api.reviews()
+      .then((data) => { if (active) { setReviews(data.reviews); setLoadState("ready"); } })
+      .catch(() => { if (active) setLoadState("error"); });
+    return () => { active = false; };
   }, []);
 
   const localized = useMemo(
@@ -102,6 +107,7 @@ export default function ReviewsSection({ t }) {
         style={{ "--review-count": Math.max(count, 1) }}
       >
         <div className="reviews-sticky">
+          {!active && <p className="body reviews-empty" role={loadState === "error" ? "alert" : "status"}>{loadState === "loading" ? t.loadingContent : loadState === "error" ? t.loadFailed : t.noContent}</p>}
           <div className="reviews-copy reviews-copy-left">
             {active && (
               <>

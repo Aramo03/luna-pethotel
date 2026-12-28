@@ -9,7 +9,7 @@ cd backend
 python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py seed_luna
-python manage.py runserver 8001
+python manage.py runserver 8000
 ```
 
 In a second terminal:
@@ -22,10 +22,18 @@ npm run dev
 
 Open http://127.0.0.1:5173
 
-Admin: http://127.0.0.1:8001/admin
-API: http://127.0.0.1:8001/api/rooms/
+Admin: http://127.0.0.1:8000/admin
+API: http://127.0.0.1:8000/api/rooms/
 
 The admin panel uses Django Unfold with Luna branding.
+
+## AI customer assistant
+
+Set `OPENAI_API_KEY` in the local environment or production `.env` file. The key stays on the Django server. The customer assistant is restricted to `OPENAI_MODEL=gpt-6-luna` and the official OpenAI API; a different model setting is rejected instead of silently falling back. Without a configured key, the chat API returns a setup error instead of a fabricated answer.
+
+Manage confirmed assistant facts in Django Admin under **AI knowledge base**. Active entries are combined at request time with the current rooms, extra service prices, and FAQs. Add confirmed opening hours, policies, or pet requirements there as needed.
+
+The public endpoint is `POST /api/assistant/chat/` and is limited to 12 requests per minute per client IP by default. Conversation history is sent with the active browser conversation and is not stored server-side.
 
 ## Production
 

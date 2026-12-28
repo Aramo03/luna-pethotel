@@ -1,6 +1,9 @@
 import Button from "../components/Button.jsx";
 import { splitLuna } from "../components/LunaText.jsx";
 
+const mapsDirectionsUrl = "https://www.google.com/maps/dir/?api=1&destination=32%20Gr.%20Lusavorich%20St%2C%20Vanadzor";
+const mapEmbedUrl = "https://maps.google.com/maps?q=32%20Gr.%20Lusavorich%20St%2C%20Vanadzor&z=17&output=embed";
+
 export default function Contact({ t }) {
   return (
     <>
@@ -20,7 +23,7 @@ export default function Contact({ t }) {
           <h3 style={{ margin: "16px 0" }}>{splitLuna(t.sayHello)}</h3>
           <div className="contact-row">
             <div className="icon-bubble"><img src="/assets/icons/pin.svg" width="19" height="19" alt="" /></div>
-            <div><p className="tag">{t.visitUs}</p><p>{t.address}</p></div>
+            <div><p className="tag">{t.visitUs}</p><p><a href={mapsDirectionsUrl} target="_blank" rel="noreferrer">{t.address}</a></p></div>
           </div>
           <div className="contact-row">
             <div className="icon-bubble"><img src="/assets/icons/phone-contact.svg" width="19" height="19" alt="" /></div>
@@ -31,7 +34,7 @@ export default function Contact({ t }) {
             <div><p className="tag">{t.emailUs}</p><p>{t.email}</p></div>
           </div>
           <div style={{ marginTop: 18 }}>
-            <Button variant="primary" href="https://maps.google.com/?q=42+Komitas+Ave+Yerevan">
+            <Button variant="primary" href={mapsDirectionsUrl}>
               {t.directions}
             </Button>
           </div>
@@ -41,7 +44,7 @@ export default function Contact({ t }) {
             <iframe
               className="map-frame"
               title={t.mapTitle}
-              src="https://maps.google.com/maps?q=42%20Komitas%20Ave%2C%20Yerevan&z=16&output=embed"
+              src={mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen

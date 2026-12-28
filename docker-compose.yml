@@ -6,9 +6,11 @@ services:
       - .env
     environment:
       DJANGO_DB_PATH: /app/data/db.sqlite3
+      DJANGO_MEDIA_ROOT: /app/media
     volumes:
       - luna_data:/app/data
       - staticfiles:/app/staticfiles
+      - mediafiles:/app/media
     expose:
       - "8000"
     healthcheck:
@@ -34,6 +36,7 @@ services:
       - "443:443"
     volumes:
       - staticfiles:/var/www/static:ro
+      - mediafiles:/var/www/media:ro
       - ./deploy/certs:/etc/nginx/certs:ro
       - ./deploy/certbot-www:/var/www/certbot
     depends_on:
@@ -43,3 +46,4 @@ services:
 volumes:
   luna_data:
   staticfiles:
+  mediafiles:

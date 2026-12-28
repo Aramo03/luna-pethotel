@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 
-from hotel.models import FAQ, ExtraService, Review, Room
+from hotel.models import Category, FAQ, ExtraService, Review, Room
 
 
 class Command(BaseCommand):
@@ -14,6 +14,19 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options):
+        categories = [
+            ("Pet Food", "pet-food", "Everyday and specialist food for dogs and cats."),
+            ("Treats & Snacks", "treats-snacks", "Thoughtful rewards and tasty little treats."),
+            ("Toys & Entertainment", "toys-entertainment", "Playful ways to keep curious pets engaged."),
+            ("Beds & Comfort", "beds-comfort", "Soft spaces for rest and relaxation."),
+            ("Collars & Accessories", "collars-accessories", "Useful everyday accessories for pets."),
+            ("Grooming & Hygiene", "grooming-hygiene", "Care essentials for a clean, comfortable coat."),
+            ("Travel Accessories", "travel-accessories", "Practical essentials for journeys with pets."),
+            ("Special Pet Packages", "special-pet-packages", "Curated bundles for thoughtful pet care."),
+        ]
+        for name, slug, description in categories:
+            Category.objects.get_or_create(slug=slug, defaults={"name": name, "description": description})
+
         if options["if_empty"] and Room.objects.exists():
             self.stdout.write("Luna content already present.")
             return

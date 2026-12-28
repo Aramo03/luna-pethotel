@@ -13,6 +13,8 @@ import Legal from "./pages/Legal.jsx";
 import RoomDetails from "./pages/RoomDetails.jsx";
 import Rooms from "./pages/Rooms.jsx";
 import Services from "./pages/Services.jsx";
+import Shop from "./pages/Shop.jsx";
+import ProductDetails from "./pages/ProductDetails.jsx";
 
 export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem("luna-lang") || "en");
@@ -30,6 +32,10 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  useEffect(() => {
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0 });
+  }, [pathname]);
+
   return (
     <div className={`page ${pathname === "/" ? "page-home" : ""}`}>
       <ScrollFade />
@@ -41,6 +47,8 @@ export default function App() {
           <Route path="/rooms" element={<Rooms t={t} />} />
           <Route path="/rooms/:slug" element={<RoomDetails t={t} />} />
           <Route path="/services" element={<Services t={t} />} />
+          <Route path="/shop" element={<Shop t={t} />} />
+          <Route path="/shop/:id" element={<ProductDetails t={t} />} />
           <Route path="/reviews" element={<Navigate to="/#reviews" replace />} />
           <Route path="/faq" element={<Faq t={t} />} />
           <Route path="/booking" element={<Booking t={t} />} />

@@ -24,6 +24,14 @@ def env_list(name, default):
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-luna-pet-hotel-dev-key")
 DEBUG = env_bool("DJANGO_DEBUG", True)
+if not DEBUG and (
+    not SECRET_KEY
+    or SECRET_KEY.startswith("django-insecure-")
+    or SECRET_KEY.startswith("replace-with-")
+    or SECRET_KEY in {"change-me", "changeme"}
+    or len(SECRET_KEY) < 50
+):
+    raise RuntimeError("DJANGO_SECRET_KEY must be a unique, randomly generated value of at least 50 characters when DJANGO_DEBUG=0.")
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", ["127.0.0.1", "localhost"])
 LUNA_SITE_URL = os.environ.get("LUNA_SITE_URL", "http://localhost:5173").rstrip("/")
 
@@ -37,6 +45,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "corsheaders",
+    "rest_framework",
     "hotel",
 ]
 
@@ -103,7 +112,13 @@ LOGIN_REDIRECT_URL = "/admin/"
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+MEDIA_URL = "/media/"
+MEDIA_ROOT = Path(os.environ.get("DJANGO_MEDIA_ROOT", BASE_DIR / "media"))
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+REST_FRAMEWORK = {
+    "DEFAULT_THROTTLE_RATES": {"assistant_chat": os.environ.get("ASSISTANT_CHAT_RATE", "12/minute")},
+}
 
 STORAGES = {
     "default": {
@@ -134,9 +149,11 @@ CSRF_TRUSTED_ORIGINS = env_list(
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 USE_X_FORWARDED_HOST = True
 if not DEBUG:
-    SESSION_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", False)
-    CSRF_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", False)
-    SECURE_SSL_REDIRECT = False
+    SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "31536000"))
+    SESSION_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", True)
+    CSRF_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", True)
+    # Nginx redirects HTTP and forwards X-Forwarded-Proto for HTTPS requests.
+    SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", True)
 
 UNFOLD = {
     "SITE_TITLE": "Luna Admin",
@@ -263,6 +280,23 @@ UNFOLD = {
                 ],
             },
             {
+                "title": _("Shop"),
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": _("Products"),
+                        "icon": "inventory_2",
+                        "link": reverse_lazy("admin:hotel_product_changelist"),
+                    },
+                    {
+                        "title": _("Categories"),
+                        "icon": "category",
+                        "link": reverse_lazy("admin:hotel_category_changelist"),
+                    },
+                ],
+            },
+            {
                 "title": _("Content"),
                 "separator": True,
                 "collapsible": True,
@@ -276,6 +310,11 @@ UNFOLD = {
                         "title": _("FAQs"),
                         "icon": "help",
                         "link": reverse_lazy("admin:hotel_faq_changelist"),
+                    },
+                    {
+                        "title": _("AI knowledge base"),
+                        "icon": "smart_toy",
+                        "link": reverse_lazy("admin:hotel_assistantknowledge_changelist"),
                     },
                 ],
             },

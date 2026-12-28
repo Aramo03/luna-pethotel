@@ -1,5 +1,8 @@
 Django>=5.2,<5.3
+djangorestframework>=3.15,<4
+Pillow>=10.4
 django-cors-headers>=4.6
+openai>=2,<3
 django-unfold>=0.110
 gunicorn>=23.0
 whitenoise>=6.8

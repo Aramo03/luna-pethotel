@@ -60,7 +60,8 @@ export default function Home({ t }) {
       const gap = content ? parseFloat(getComputedStyle(content).rowGap || getComputedStyle(content).gap) || 28 : 28;
       const padEnd = window.innerWidth <= 700 ? 28 : 48;
       const padStart = Math.max(padEnd, (window.innerHeight - nameHeight) / 2 - gap);
-      bg.style.filter = `blur(${progress * 28}px)`;
+      const blurRange = window.matchMedia("(max-width: 700px)").matches ? 6 : 28;
+      bg.style.filter = `blur(${progress * blurRange}px)`;
       hero.style.setProperty("--hero-name-reveal", String(nameReveal));
       hero.style.setProperty("--hero-rest-reveal", String(restReveal));
       hero.style.setProperty("--hero-rest-height", `${restFull}px`);
@@ -192,6 +193,7 @@ export default function Home({ t }) {
         <div><strong>500+</strong><span>{t.statPets}</span></div>
         <div><strong>24/7</strong><span>{t.statCare}</span></div>
       </section>
+      <ReviewsSection t={t} />
       <div className="divider" />
       <section className="section mist split">
         <Photo src="/assets/photos/dogs-playing.png" alt={t.experienceAlt} />
@@ -204,7 +206,6 @@ export default function Home({ t }) {
           <Button to="/services">{t.exploreServices}</Button>
         </div>
       </section>
-      <ReviewsSection t={t} />
       <PlanStay t={t} actionTo="/contact" actionLabel={t.contactUs} />
     </>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { splitLuna } from "./LunaText.jsx";
 import { languages } from "../i18n.js";
@@ -7,8 +7,8 @@ import NameReveal from "./NameReveal.jsx";
 const links = [
   ["/", "home"],
   ["/about", "about"],
-  ["/rooms/luna-vip-suite", "vip"],
   ["/services", "services"],
+  ["/shop", "shop"],
   ["/#reviews", "reviews"],
   ["/faq", "faq"],
   ["/contact", "contact"],
@@ -20,6 +20,7 @@ const links = [
 function isNavActive(to, pathname, hash) {
   if (to === "/#reviews") return pathname === "/" && hash === "#reviews";
   if (to === "/") return pathname === "/" && hash !== "#reviews";
+  if (to === "/shop") return pathname.startsWith("/shop");
   return pathname === to;
 }
 
@@ -38,10 +39,12 @@ export default function Header({ lang, setLang, theme, setTheme, t }) {
   const isHome = pathname === "/";
   const [openLang, setOpenLang] = useState(false);
   const [openMenu, setOpenMenu] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [overHero, setOverHero] = useState(isHome);
   const [heroClean, setHeroClean] = useState(isHome);
   const [headerReady, setHeaderReady] = useState(!isHome);
+  const menuButtonRef = useRef(null);
+  const mobileNavRef = useRef(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(isHome);
   const [themeSpin, setThemeSpin] = useState(false);
   const lightChrome = theme === "dark" || overHero;
 
@@ -76,6 +79,39 @@ export default function Header({ lang, setLang, theme, setTheme, t }) {
     };
   }, [isHome]);
 
+  useEffect(() => {
+    setOpenMenu(false);
+    setOpenLang(false);
+  }, [pathname, hash]);
+
+  useEffect(() => {
+    if (!openMenu) return undefined;
+    const linksInMenu = () => [...(mobileNavRef.current?.querySelectorAll("a") || [])];
+    const focusTimer = window.setTimeout(() => linksInMenu()[0]?.focus(), 320);
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpenMenu(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const links = linksInMenu();
+      if (!links.length) return;
+      if (event.shiftKey && document.activeElement === links[0]) {
+        event.preventDefault();
+        links[links.length - 1].focus();
+      } else if (!event.shiftKey && document.activeElement === links[links.length - 1]) {
+        event.preventDefault();
+        links[0].focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openMenu]);
+
   function toggleTheme() {
     setTheme(theme === "dark" ? "light" : "dark");
     setThemeSpin(true);
@@ -87,7 +123,8 @@ export default function Header({ lang, setLang, theme, setTheme, t }) {
       <header className={`site-header ${scrolled ? "scrolled" : ""} ${overHero ? "over-hero" : ""} ${heroClean ? "hero-clean" : ""} ${headerReady ? "is-interactive" : ""}`}>
         <NavLink to="/" className="brand" aria-label="Luna Pet Hotel">
           <span className="brand-mark">
-            <img src="/assets/icons/moon-logo.svg" width="19" height="19" alt="" />
+            <img src="/assets/icons/moon-logo.svg" width="26" height="26" alt="" />
+            <span className="brand-star-fall" aria-hidden="true"><span /><span /><span /><span /></span>
           </span>
           <span className="brand-text">
             <strong><NameReveal text="Luna" /></strong>
@@ -109,12 +146,12 @@ export default function Header({ lang, setLang, theme, setTheme, t }) {
         </nav>
         <div className="header-tools">
           <div className="lang">
-            <button type="button" aria-expanded={openLang} onClick={() => setOpenLang((value) => !value)}>
+            <button type="button" aria-expanded={openLang} aria-controls="language-menu" onClick={() => setOpenLang((value) => !value)}>
               <LanguageLabel language={currentLanguage} />
               <img src={lightChrome ? "/assets/icons/down-light.svg" : "/assets/icons/down.svg"} width="13" height="13" alt="" />
             </button>
             {openLang && (
-              <div className="lang-menu">
+              <div className="lang-menu" id="language-menu">
                 {languages.map((item) => (
                   <button
                     key={item.code}
@@ -138,14 +175,15 @@ export default function Header({ lang, setLang, theme, setTheme, t }) {
               />
             </svg>
           </button>
-          <button className="menu-btn" type="button" onClick={() => setOpenMenu((value) => !value)} aria-label={t.menu}>
+          <button ref={menuButtonRef} className="menu-btn" type="button" onClick={() => setOpenMenu((value) => !value)} aria-label={openMenu ? t.closeMenu : t.menu} aria-expanded={openMenu} aria-controls="mobile-nav">
             <img src={lightChrome ? "/assets/icons/menu-light.svg" : "/assets/icons/menu.svg"} width="20" height="20" alt="" />
           </button>
         </div>
       </header>
-      <nav className={`mobile-nav ${openMenu ? "open" : ""}`}>
+      <button className={`mobile-nav-backdrop ${openMenu ? "open" : ""}`} type="button" aria-label={t.closeMenu} onClick={() => { setOpenMenu(false); menuButtonRef.current?.focus(); }} tabIndex={openMenu ? 0 : -1} />
+      <nav ref={mobileNavRef} id="mobile-nav" role="dialog" aria-label={t.menu} aria-modal={openMenu ? "true" : undefined} aria-hidden={!openMenu} className={`mobile-nav ${openMenu ? "open" : ""}`}>
         {links.map(([to, key]) => (
-          <Link key={to} to={to} onClick={() => setOpenMenu(false)}>
+          <Link key={to} to={to} aria-current={isNavActive(to, pathname, hash) ? "page" : undefined} onClick={() => setOpenMenu(false)}>
             {splitLuna(t[key])}
           </Link>
         ))}
