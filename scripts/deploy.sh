@@ -48,7 +48,7 @@ docker compose up -d --build --remove-orphans
 docker compose ps
 
 for _ in $(seq 1 30); do
-  if curl -fsS http://127.0.0.1/api/health/ >/dev/null; then
+  if curl -fsSk https://127.0.0.1/api/health/ >/dev/null || curl -fsS http://127.0.0.1/api/health/ >/dev/null; then
     echo "Luna is healthy."
     exit 0
   fi

@@ -154,6 +154,7 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", True)
     # Nginx redirects HTTP and forwards X-Forwarded-Proto for HTTPS requests.
     SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", True)
+    SECURE_REDIRECT_EXEMPT = [r"^api/health/?$"]
 
 UNFOLD = {
     "SITE_TITLE": "Luna Admin",
