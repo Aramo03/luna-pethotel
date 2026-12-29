@@ -29,8 +29,20 @@ jobs:
           DJANGO_SECRET_KEY: ci-luna-secret-key
         run: |
           python manage.py check
+          python manage.py makemigrations --check --dry-run
           python manage.py migrate --noinput
           python manage.py test
+
+      - name: Check production Django settings
+        working-directory: backend
+        env:
+          DJANGO_DEBUG: "0"
+          DJANGO_ALLOWED_HOSTS: lunalove.pet,www.lunalove.pet,localhost,127.0.0.1
+          DJANGO_SECURE_COOKIES: "1"
+          DJANGO_SECURE_SSL_REDIRECT: "1"
+        run: |
+          export DJANGO_SECRET_KEY="$(openssl rand -hex 32)"
+          python manage.py check --deploy --fail-level ERROR
 
       - uses: actions/setup-node@v4
         with:
@@ -44,10 +56,27 @@ jobs:
           npm ci
           npm run build
 
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+  production-check:
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate deploy scripts
+        run: for script in scripts/*.sh; do bash -n "$script"; done
+
+      - name: Rehearse production deploy and rollback
+        run: bash scripts/ci-deploy-test.sh
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: production-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
@@ -93,8 +122,10 @@ jobs:
             --exclude='backend/db.sqlite3' \
             --exclude='backend/staticfiles' \
             --exclude='deploy/certs' \
+            --exclude='deploy/certbot-www' \
+            --exclude='.release' \
             --exclude='*.log' \
             . | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
               "$SSH_USER@$SSH_HOST" "mkdir -p '$DEPLOY_PATH' && tar xzf - -C '$DEPLOY_PATH'"
-          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o ServerAliveInterval=30 \
             "$SSH_USER@$SSH_HOST" "bash '$DEPLOY_PATH/scripts/deploy.sh'"

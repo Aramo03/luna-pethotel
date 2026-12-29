@@ -10,4 +10,6 @@
 backend/db.sqlite3
 backend/staticfiles
 deploy/certs
+deploy/certbot-www
+.release
 *.log

@@ -45,6 +45,15 @@ The live site is served from Docker on the VPS:
 
 GitHub Actions runs tests on every push and pull request. A successful push to `main` uploads the project and runs `scripts/deploy.sh`.
 
+Before each deploy, CI checks the production Django settings and rehearses a full deploy and rollback. On the server, `scripts/deploy.sh` builds the new release and checks its settings and migrations while the current site keeps running. If the new release fails its health checks, the previous release is restored automatically. The database is restored too when the failed release applied migrations. The last 10 database backups are kept in `/app/data/backups` inside the backend container.
+
+Create an admin user on the server:
+
+```bash
+cd /opt/luna
+docker compose exec backend python manage.py createsuperuser
+```
+
 Required repository secrets:
 
 | Secret | Value |

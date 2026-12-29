@@ -40,6 +40,12 @@ else
   echo "DJANGO_SECURE_COOKIES=1" >> .env
 fi
 
+if grep -q '^DJANGO_SECURE_SSL_REDIRECT=' .env; then
+  sed -i 's/^DJANGO_SECURE_SSL_REDIRECT=.*/DJANGO_SECURE_SSL_REDIRECT=1/' .env
+else
+  echo "DJANGO_SECURE_SSL_REDIRECT=1" >> .env
+fi
+
 if grep -q '^LUNA_SITE_URL=' .env; then
   sed -i "s|^LUNA_SITE_URL=.*|LUNA_SITE_URL=https://$DOMAIN|" .env
 else
